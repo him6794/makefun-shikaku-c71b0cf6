@@ -137,13 +137,6 @@ def _solve_puzzle(h, w, clues):
     return ["".join(row) for row in grid]
 
 
-def _or_masks(rects):
-    out = 0
-    for rect in rects:
-        out |= rect[4]
-    return out
-
-
 def _parse_and_solve(data):
     tokens = data.split()
     pos = 0
