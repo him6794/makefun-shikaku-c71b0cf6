@@ -97,27 +97,26 @@ def _solve_puzzle(h, w, clues):
         # accumulate the union of all viable candidates for the
         # coverage prune.
         best = -1
-        best_viable = None
         best_len = 1 << 30
         union = 0
         for idx in range(n):
             if placed[idx] is not None:
                 continue
-            viable = []
+            cnt = 0
             for rect in cand[idx]:
                 if rect[4] & covered == 0:
-                    viable.append(rect)
+                    cnt += 1
                     union |= rect[4]
-            if not viable:
+            if not cnt:
                 return False
-            if len(viable) < best_len:
+            if cnt < best_len:
                 best = idx
-                best_viable = viable
-                best_len = len(viable)
+                best_len = cnt
                 if best_len == 1:
                     break
         if best_len != 1 and union | covered != full:
             return False
+        best_viable = [rect for rect in cand[best] if rect[4] & covered == 0]
         for rect in best_viable:
             placed[best] = rect
             if search(covered | rect[4], remaining - 1):
