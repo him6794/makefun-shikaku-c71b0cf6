@@ -87,8 +87,9 @@ def _solve_puzzle(h, w, clues):
     placed = [None] * n  # clue index -> chosen (r1, c1, r2, c2)
 
     def search(covered, remaining):
+        _cand = cand; _full = full
         if remaining == 0:
-            return covered == full
+            return covered == _full
         # Pick the uncovered clue with the fewest viable candidates;
         # accumulate the union of all viable candidates for the
         # coverage prune.
@@ -99,7 +100,7 @@ def _solve_puzzle(h, w, clues):
             if placed[idx] is not None:
                 continue
             cnt = 0
-            for rect in cand[idx]:
+            for rect in _cand[idx]:
                 if rect[4] & covered == 0:
                     cnt += 1
                     union |= rect[4]
@@ -110,9 +111,9 @@ def _solve_puzzle(h, w, clues):
                 best_len = cnt
                 if best_len == 1:
                     break
-        if best_len != 1 and union | covered != full:
+        if best_len != 1 and union | covered != _full:
             return False
-        best_viable = [rect for rect in cand[best] if rect[4] & covered == 0]
+        best_viable = [rect for rect in _cand[best] if rect[4] & covered == 0]
         for rect in best_viable:
             placed[best] = rect
             if search(covered | rect[4], remaining - 1):
