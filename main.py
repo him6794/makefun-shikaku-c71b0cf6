@@ -114,7 +114,9 @@ def _solve_puzzle(h, w, clues):
                 best = idx
                 best_viable = viable
                 best_len = len(viable)
-        if union | covered != full:
+                if best_len == 1:
+                    break
+        if best_len != 1 and union | covered != full:
             return False
         for rect in best_viable:
             placed[best] = rect
