@@ -60,9 +60,9 @@ def _candidate_rectangles(h, w, clue_r, clue_c, area, clue_ps):
                 if cnt != 1:
                     continue
                 row_bits = ((1 << (c2 - c1 + 1)) - 1) << c1
-                mask = 0
-                for r in range(r1, r2 + 1):
-                    mask |= row_bits << (r * w)
+                mask = row_bits << (r1 * w)
+                for _ in range(height - 1):
+                    mask |= mask << w
                 rects.append((r1, c1, r2, c2, mask))
     return rects
 
