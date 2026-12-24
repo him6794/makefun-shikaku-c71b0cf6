@@ -98,17 +98,22 @@ def _solve_puzzle(h, w, clues):
         # coverage prune.
         best = -1
         best_viable = None
+        best_len = 1 << 30
         union = 0
         for idx in range(n):
             if placed[idx] is not None:
                 continue
-            viable = [rect for rect in cand[idx] if rect[4] & covered == 0]
+            viable = []
+            for rect in cand[idx]:
+                if rect[4] & covered == 0:
+                    viable.append(rect)
+                    union |= rect[4]
             if not viable:
                 return False
-            union |= _or_masks(viable)
-            if best_viable is None or len(viable) < len(best_viable):
+            if len(viable) < best_len:
                 best = idx
                 best_viable = viable
+                best_len = len(viable)
         if union | covered != full:
             return False
         for rect in best_viable:
