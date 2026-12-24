@@ -49,14 +49,10 @@ def _candidate_rectangles(h, w, clue_r, clue_c, area, clue_ps):
         c1_hi = min(clue_c, w - width)
         for r1 in range(r1_lo, r1_hi + 1):
             r2 = r1 + height - 1
+            ps_hi = clue_ps[r2 + 1]; ps_lo = clue_ps[r1]
             for c1 in range(c1_lo, c1_hi + 1):
                 c2 = c1 + width - 1
-                cnt = (
-                    clue_ps[r2 + 1][c2 + 1]
-                    - clue_ps[r1][c2 + 1]
-                    - clue_ps[r2 + 1][c1]
-                    + clue_ps[r1][c1]
-                )
+                cnt = ps_hi[c2 + 1] - ps_lo[c2 + 1] - ps_hi[c1] + ps_lo[c1]
                 if cnt != 1:
                     continue
                 row_bits = ((1 << (c2 - c1 + 1)) - 1) << c1
