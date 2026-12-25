@@ -84,6 +84,7 @@ def _solve_puzzle(h, w, clues):
     if any(not cands for cands in cand):
         return None
     full = (1 << (h * w)) - 1
+    order = sorted(range(n), key=lambda i: len(cand[i]))
     placed = [None] * n  # clue index -> chosen (r1, c1, r2, c2)
 
     def search(covered, remaining):
@@ -96,7 +97,7 @@ def _solve_puzzle(h, w, clues):
         best = -1
         best_len = 1 << 30
         union = 0
-        for idx in range(n):
+        for idx in order:
             if placed[idx] is not None:
                 continue
             cnt = 0
