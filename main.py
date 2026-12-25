@@ -113,8 +113,9 @@ def _solve_puzzle(h, w, clues):
                     break
         if best_len != 1 and union | covered != _full:
             return False
-        best_viable = [rect for rect in _cand[best] if rect[4] & covered == 0]
-        for rect in best_viable:
+        for rect in _cand[best]:
+            if rect[4] & covered:
+                continue
             placed[best] = rect
             if search(covered | rect[4], remaining - 1):
                 return True
