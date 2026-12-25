@@ -101,7 +101,7 @@ def _solve_puzzle(h, w, clues):
                 continue
             cnt = 0
             for rect in _cand[idx]:
-                if rect[4] & covered == 0:
+                if not rect[4] & covered:
                     cnt += 1
                     union |= rect[4]
             if not cnt:
